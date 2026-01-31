@@ -1,0 +1,1240 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>نظام الامتحانات الإلكترونية - أساسيات الحاسوب</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        
+        :root {
+            --primary: #3498db;
+            --primary-dark: #2980b9;
+            --secondary: #2c3e50;
+            --success: #27ae60;
+            --warning: #f39c12;
+            --danger: #e74c3c;
+            --light: #ecf0f1;
+            --dark: #34495e;
+            --gray: #95a5a6;
+        }
+        
+        body {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: #333;
+            line-height: 1.6;
+            min-height: 100vh;
+            padding: 20px;
+        }
+        
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+        
+        .card {
+            background-color: white;
+            border-radius: 15px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+            overflow: hidden;
+            margin-bottom: 20px;
+        }
+        
+        .card-header {
+            background-color: var(--secondary);
+            color: white;
+            padding: 20px;
+            text-align: center;
+        }
+        
+        .card-body {
+            padding: 30px;
+        }
+        
+        .screen {
+            display: none;
+        }
+        
+        .active {
+            display: block;
+        }
+        
+        h1, h2, h3 {
+            color: var(--secondary);
+            margin-bottom: 20px;
+        }
+        
+        h1 {
+            font-size: 2.5rem;
+            text-align: center;
+        }
+        
+        .btn {
+            display: inline-block;
+            background-color: var(--primary);
+            color: white;
+            border: none;
+            padding: 12px 25px;
+            border-radius: 50px;
+            cursor: pointer;
+            font-size: 16px;
+            font-weight: 600;
+            transition: all 0.3s ease;
+            text-align: center;
+            text-decoration: none;
+            box-shadow: 0 4px 6px rgba(50, 50, 93, 0.11), 0 1px 3px rgba(0, 0, 0, 0.08);
+        }
+        
+        .btn:hover {
+            background-color: var(--primary-dark);
+            transform: translateY(-2px);
+            box-shadow: 0 7px 14px rgba(50, 50, 93, 0.1), 0 3px 6px rgba(0, 0, 0, 0.08);
+        }
+        
+        .btn-success {
+            background-color: var(--success);
+        }
+        
+        .btn-success:hover {
+            background-color: #219653;
+        }
+        
+        .btn-danger {
+            background-color: var(--danger);
+        }
+        
+        .btn-danger:hover {
+            background-color: #c0392b;
+        }
+        
+        .btn-block {
+            display: block;
+            width: 100%;
+        }
+        
+        .form-group {
+            margin-bottom: 20px;
+        }
+        
+        label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: bold;
+            color: var(--dark);
+        }
+        
+        input, select, textarea {
+            width: 100%;
+            padding: 12px 15px;
+            border: 2px solid #e0e0e0;
+            border-radius: 8px;
+            font-size: 16px;
+            transition: border 0.3s;
+        }
+        
+        input:focus, select:focus, textarea:focus {
+            border-color: var(--primary);
+            outline: none;
+        }
+        
+        .dashboard-cards {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 20px;
+            margin-top: 30px;
+        }
+        
+        .dashboard-card {
+            background: white;
+            border-radius: 10px;
+            padding: 25px;
+            text-align: center;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
+            transition: transform 0.3s;
+        }
+        
+        .dashboard-card:hover {
+            transform: translateY(-5px);
+        }
+        
+        .dashboard-card i {
+            font-size: 40px;
+            color: var(--primary);
+            margin-bottom: 15px;
+        }
+        
+        .question {
+            margin-bottom: 30px;
+            padding: 20px;
+            border: 1px solid #eee;
+            border-radius: 10px;
+            background-color: #f9f9f9;
+        }
+        
+        .options {
+            margin-top: 15px;
+        }
+        
+        .option {
+            margin-bottom: 10px;
+            padding: 12px 15px;
+            background-color: white;
+            border: 2px solid #e0e0e0;
+            border-radius: 8px;
+            cursor: pointer;
+            transition: all 0.2s;
+        }
+        
+        .option:hover {
+            background-color: #f0f8ff;
+            border-color: var(--primary);
+        }
+        
+        .option.selected {
+            background-color: #e1f5fe;
+            border-color: var(--primary);
+        }
+        
+        .progress {
+            height: 12px;
+            background-color: #eee;
+            border-radius: 10px;
+            margin-bottom: 20px;
+            overflow: hidden;
+        }
+        
+        .progress-bar {
+            height: 100%;
+            background: linear-gradient(to right, var(--primary), var(--primary-dark));
+            width: 0%;
+            transition: width 0.5s;
+            border-radius: 10px;
+        }
+        
+        .result-container {
+            text-align: center;
+            padding: 30px;
+        }
+        
+        .score {
+            font-size: 60px;
+            font-weight: bold;
+            color: var(--secondary);
+            margin: 20px 0;
+        }
+        
+        .grade {
+            font-size: 28px;
+            margin-bottom: 20px;
+            color: var(--success);
+        }
+        
+        .student-id {
+            font-size: 20px;
+            margin-bottom: 20px;
+            color: var(--dark);
+        }
+        
+        .message {
+            padding: 15px;
+            border-radius: 8px;
+            margin-bottom: 20px;
+            text-align: center;
+        }
+        
+        .error {
+            background-color: #ffebee;
+            color: #c62828;
+            border: 1px solid #ffcdd2;
+        }
+        
+        .success {
+            background-color: #e8f5e9;
+            color: #2e7d32;
+            border: 1px solid #c8e6c9;
+        }
+        
+        .questions-list {
+            max-height: 500px;
+            overflow-y: auto;
+        }
+        
+        .question-item {
+            padding: 15px;
+            border-bottom: 1px solid #eee;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        
+        .question-item:last-child {
+            border-bottom: none;
+        }
+        
+        .actions {
+            display: flex;
+            gap: 10px;
+        }
+        
+        .action-btn {
+            background: none;
+            border: none;
+            cursor: pointer;
+            font-size: 18px;
+            padding: 5px;
+        }
+        
+        .edit-btn {
+            color: var(--primary);
+        }
+        
+        .delete-btn {
+            color: var(--danger);
+        }
+        
+        .timer {
+            font-size: 18px;
+            font-weight: bold;
+            color: var(--dark);
+            text-align: center;
+            margin-bottom: 20px;
+            background: #fff3cd;
+            padding: 10px;
+            border-radius: 8px;
+            border: 1px solid #ffeaa7;
+        }
+        
+        .nav-tabs {
+            display: flex;
+            border-bottom: 2px solid #e0e0e0;
+            margin-bottom: 20px;
+        }
+        
+        .nav-tab {
+            padding: 12px 20px;
+            cursor: pointer;
+            border-bottom: 3px solid transparent;
+            transition: all 0.3s;
+        }
+        
+        .nav-tab.active {
+            border-bottom-color: var(--primary);
+            color: var(--primary);
+            font-weight: bold;
+        }
+        
+        .tab-content {
+            display: none;
+        }
+        
+        .tab-content.active {
+            display: block;
+        }
+        
+        .json-section {
+            background: #f8f9fa;
+            padding: 20px;
+            border-radius: 10px;
+            margin-top: 20px;
+            border: 2px dashed #dee2e6;
+        }
+        
+        .import-options {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 15px;
+            margin: 15px 0;
+        }
+        
+        .import-option {
+            padding: 15px;
+            border: 2px solid #e0e0e0;
+            border-radius: 8px;
+            text-align: center;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+        
+        .import-option:hover {
+            border-color: var(--primary);
+            background-color: #f0f8ff;
+        }
+        
+        .import-option.selected {
+            border-color: var(--success);
+            background-color: #e8f5e9;
+        }
+        
+        @media (max-width: 768px) {
+            .dashboard-cards {
+                grid-template-columns: 1fr;
+            }
+            
+            .nav-tabs {
+                flex-direction: column;
+            }
+            
+            .nav-tab {
+                text-align: center;
+                border-bottom: 1px solid #e0e0e0;
+                border-left: 3px solid transparent;
+            }
+            
+            .nav-tab.active {
+                border-bottom-color: #e0e0e0;
+                border-left-color: var(--primary);
+            }
+            
+            .import-options {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <!-- الشاشة الرئيسية -->
+        <div id="main-screen" class="screen active">
+            <div class="card">
+                <div class="card-header">
+                    <h1>نظام الامتحانات الإلكترونية</h1>
+                    <p>مادة أساسيات الحاسوب</p>
+                </div>
+                <div class="card-body">
+                    <div class="dashboard-cards">
+                        <div class="dashboard-card">
+                            <i class="fas fa-user-graduate"></i>
+                            <h3>دخول الطالب</h3>
+                            <p>الدخول إلى صفحة الامتحان</p>
+                            <button class="btn btn-block mt-3" onclick="showScreen('student-login-screen')">دخول الطالب</button>
+                        </div>
+                        
+                        <div class="dashboard-card">
+                            <i class="fas fa-cog"></i>
+                            <h3>الإعدادات</h3>
+                            <p>تعديل إعدادات النظام</p>
+                            <button class="btn btn-block mt-3" onclick="showScreen('settings-screen')">الإعدادات</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <!-- شاشة دخول الطالب -->
+        <div id="student-login-screen" class="screen">
+            <div class="card">
+                <div class="card-header">
+                    <h2>دخول الطالب إلى الامتحان</h2>
+                </div>
+                <div class="card-body">
+                    <div class="form-group">
+                        <label for="student-id">الرقم الأكاديمي:</label>
+                        <input type="text" id="student-id" placeholder="أدخل الرقم الأكاديمي">
+                    </div>
+                    <div class="form-group">
+                        <label for="student-name">الاسم الكامل:</label>
+                        <input type="text" id="student-name" placeholder="أدخل الاسم الكامل">
+                    </div>
+                    <button class="btn btn-success btn-block" onclick="startExam()">بدء الامتحان</button>
+                    <button class="btn btn-block mt-2" onclick="showScreen('main-screen')">العودة للرئيسية</button>
+                    <div id="login-message" class="message"></div>
+                </div>
+            </div>
+        </div>
+        
+        <!-- شاشة الامتحان -->
+        <div id="exam-screen" class="screen">
+            <div class="card">
+                <div class="card-header">
+                    <h2>امتحان أساسيات الحاسوب</h2>
+                    <div class="timer" id="timer">الوقت المتبقي: 60:00</div>
+                </div>
+                <div class="card-body">
+                    <div class="progress">
+                        <div class="progress-bar" id="progress-bar"></div>
+                    </div>
+                    <div id="question-container">
+                        <!-- سيتم إضافة الأسئلة هنا ديناميكيًا -->
+                    </div>
+                    <div class="actions" style="justify-content: space-between;">
+                        <button class="btn" id="prev-question">السؤال السابق</button>
+                        <button class="btn btn-success" id="next-question">السؤال التالي</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <!-- شاشة النتيجة -->
+        <div id="result-screen" class="screen">
+            <div class="card">
+                <div class="card-body result-container">
+                    <h2>نتيجة الامتحان</h2>
+                    <div class="student-id" id="result-student-id"></div>
+                    <div class="score" id="score"></div>
+                    <div class="grade" id="grade"></div>
+                    <button class="btn btn-success" id="save-result">حفظ النتيجة كصورة</button>
+                    <button class="btn" onclick="showScreen('main-screen')">العودة للرئيسية</button>
+                </div>
+            </div>
+        </div>
+        
+        <!-- شاشة إدارة الأسئلة -->
+        <div id="questions-screen" class="screen">
+            <div class="card">
+                <div class="card-header">
+                    <h2>إدارة الأسئلة باستخدام JSON</h2>
+                </div>
+                <div class="card-body">
+                    <div class="nav-tabs">
+                        <div class="nav-tab active" onclick="switchTab('add-question-tab')">إضافة سؤال جديد</div>
+                        <div class="nav-tab" onclick="switchTab('view-questions-tab')">عرض الأسئلة</div>
+                        <div class="nav-tab" onclick="switchTab('json-tab')">استيراد وتصدير JSON</div>
+                    </div>
+                    
+                    <div id="add-question-tab" class="tab-content active">
+                        <div class="form-group">
+                            <label for="question-text">نص السؤال:</label>
+                            <textarea id="question-text" rows="3" placeholder="أدخل نص السؤال"></textarea>
+                        </div>
+                        <div class="form-group">
+                            <label for="option1">الخيار الأول:</label>
+                            <input type="text" id="option1" placeholder="أدخل الخيار الأول">
+                        </div>
+                        <div class="form-group">
+                            <label for="option2">الخيار الثاني:</label>
+                            <input type="text" id="option2" placeholder="أدخل الخيار الثاني">
+                        </div>
+                        <div class="form-group">
+                            <label for="option3">الخيار الثالث:</label>
+                            <input type="text" id="option3" placeholder="أدخل الخيار الثالث">
+                        </div>
+                        <div class="form-group">
+                            <label for="option4">الخيار الرابع:</label>
+                            <input type="text" id="option4" placeholder="أدخل الخيار الرابع">
+                        </div>
+                        <div class="form-group">
+                            <label for="correct-answer">الإجابة الصحيحة:</label>
+                            <select id="correct-answer">
+                                <option value="0">الخيار الأول</option>
+                                <option value="1">الخيار الثاني</option>
+                                <option value="2">الخيار الثالث</option>
+                                <option value="3">الخيار الرابع</option>
+                            </select>
+                        </div>
+                        <button class="btn btn-success" onclick="addQuestion()">إضافة السؤال</button>
+                        <button class="btn" onclick="showScreen('main-screen')">العودة للرئيسية</button>
+                        <div id="question-message" class="message"></div>
+                    </div>
+                    
+                    <div id="view-questions-tab" class="tab-content">
+                        <div class="questions-list" id="questions-list">
+                            <!-- سيتم عرض الأسئلة هنا -->
+                        </div>
+                    </div>
+                    
+                    <div id="json-tab" class="tab-content">
+                        <div class="json-section">
+                            <h3>تصدير الأسئلة إلى JSON</h3>
+                            <p>قم بتحميل ملف JSON يحتوي على جميع الأسئلة الحالية</p>
+                            <button class="btn btn-success" onclick="exportQuestionsToJSON()">
+                                <i class="fas fa-download"></i> تصدير الأسئلة إلى JSON
+                            </button>
+                        </div>
+                        
+                        <div class="json-section">
+                            <h3>استيراد الأسئلة من JSON</h3>
+                            <p>سيتم مسح جميع الأسئلة الحالية واستبدالها بالأسئلة الجديدة</p>
+                            
+                            <div class="import-options">
+                                <div class="import-option selected" onclick="selectImportOption('replace')">
+                                    <i class="fas fa-sync fa-2x"></i>
+                                    <h4>استبدال الكل</h4>
+                                    <p>مسح جميع الأسئلة الحالية واستبدالها</p>
+                                </div>
+                            </div>
+                            
+                            <input type="file" id="import-questions-file" accept=".json" class="form-group">
+                            <button class="btn btn-danger" onclick="importQuestionsFromJSON()">
+                                <i class="fas fa-upload"></i> استيراد الأسئلة واستبدال الكل
+                            </button>
+                        </div>
+                        
+                        <div class="json-section">
+                            <h3>تصدير النتائج إلى JSON</h3>
+                            <p>قم بتحميل ملف JSON يحتوي على جميع نتائج الطلاب</p>
+                            <button class="btn btn-success" onclick="exportResultsToJSON()">
+                                <i class="fas fa-download"></i> تصدير النتائج إلى JSON
+                            </button>
+                        </div>
+                        
+                        <div class="json-section">
+                            <h3>استيراد النتائج من JSON</h3>
+                            <p>سيتم مسح جميع النتائج الحالية واستبدالها بالنتائج الجديدة</p>
+                            
+                            <div class="import-options">
+                                <div class="import-option selected" onclick="selectImportOption('replace')">
+                                    <i class="fas fa-sync fa-2x"></i>
+                                    <h4>استبدال الكل</h4>
+                                    <p>مسح جميع النتائج الحالية واستبدالها</p>
+                                </div>
+                            </div>
+                            
+                            <input type="file" id="import-results-file" accept=".json" class="form-group">
+                            <button class="btn btn-danger" onclick="importResultsFromJSON()">
+                                <i class="fas fa-upload"></i> استيراد النتائج واستبدال الكل
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <!-- شاشة النتائج -->
+        <div id="results-screen" class="screen">
+            <div class="card">
+                <div class="card-header">
+                    <h2>نتائج الطلاب</h2>
+                </div>
+                <div class="card-body">
+                    <div id="results-list">
+                        <!-- سيتم عرض النتائج هنا -->
+                    </div>
+                    <button class="btn btn-block mt-3" onclick="showScreen('main-screen')">العودة للرئيسية</button>
+                </div>
+            </div>
+        </div>
+        
+        <!-- شاشة الإعدادات -->
+        <div id="settings-screen" class="screen">
+            <div class="card">
+                <div class="card-header">
+                    <h2>إعدادات النظام</h2>
+                </div>
+                <div class="card-body">
+                    <div class="form-group">
+                        <label for="exam-duration">مدة الامتحان (بالدقائق):</label>
+                        <input type="number" id="exam-duration" value="60" min="10" max="180">
+                    </div>
+                    <div class="form-group">
+                        <label for="questions-count">عدد أسئلة الامتحان:</label>
+                        <input type="number" id="questions-count" value="50" min="10" max="100">
+                    </div>
+                    <div class="form-group">
+                        <label for="pass-grade">الدرجة النهائية للنجاح:</label>
+                        <input type="number" id="pass-grade" value="60" min="0" max="100">
+                    </div>
+                    <button class="btn btn-success" onclick="saveSettings()">حفظ الإعدادات</button>
+                    <button class="btn" onclick="showScreen('main-screen')">العودة للرئيسية</button>
+                    <div id="settings-message" class="message"></div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="https://html2canvas.hertzen.com/dist/html2canvas.min.js"></script>
+    <script>
+        // البيانات الأساسية للتطبيق
+        const AppData = {
+            questions: [],
+            students: [],
+            settings: {
+                duration: 60,
+                questionsCount: 50,
+                passGrade: 60
+            },
+            currentExam: {
+                studentId: '',
+                studentName: '',
+                questions: [],
+                answers: [],
+                startTime: null,
+                timer: null
+            },
+            importMode: 'replace' // الوضع الافتراضي: استبدال الكل
+        };
+
+        // تهيئة التطبيق
+        function initApp() {
+            loadQuestionsFromStorage();
+            loadResultsFromStorage();
+            loadSettings();
+            updateQuestionsList();
+            updateResultsList();
+            
+            // إذا لم تكن هناك أسئلة، نقوم بإنشاء بعض الأسئلة الافتراضية
+            if (AppData.questions.length === 0) {
+                createSampleQuestions();
+            }
+        }
+
+        // تحميل الأسئلة من التخزين المحلي (كبديل مؤقت)
+        function loadQuestionsFromStorage() {
+            const stored = localStorage.getItem('examQuestionsJSON');
+            if (stored) {
+                AppData.questions = JSON.parse(stored);
+            }
+        }
+
+        // تحميل النتائج من التخزين المحلي (كبديل مؤقت)
+        function loadResultsFromStorage() {
+            const stored = localStorage.getItem('examResultsJSON');
+            if (stored) {
+                AppData.students = JSON.parse(stored);
+            }
+        }
+
+        // حفظ الأسئلة في التخزين المحلي (كبديل مؤقت)
+        function saveQuestionsToStorage() {
+            localStorage.setItem('examQuestionsJSON', JSON.stringify(AppData.questions));
+        }
+
+        // حفظ النتائج في التخزين المحلي (كبديل مؤقت)
+        function saveResultsToStorage() {
+            localStorage.setItem('examResultsJSON', JSON.stringify(AppData.students));
+        }
+
+        // إنشاء أسئلة نموذجية
+        function createSampleQuestions() {
+            const sampleQuestions = [
+                {
+                    id: 1,
+                    text: "م�� هي لغة البرمجة المستخدمة في تطوير تطبيقات الويب؟",
+                    options: ["Java", "Python", "JavaScript", "C++"],
+                    correctAnswer: 2
+                },
+                {
+                    id: 2,
+                    text: "ما هو البرنامج المستخدم لتصفح الإنترنت؟",
+                    options: ["Word", "Excel", "Browser", "Photoshop"],
+                    correctAnswer: 2
+                },
+                {
+                    id: 3,
+                    text: "ما هي وحدة التخزين الأساسية في الحاسوب؟",
+                    options: ["Bit", "Byte", "Kilobyte", "Megabyte"],
+                    correctAnswer: 1
+                },
+                {
+                    id: 4,
+                    text: "ما هو نظام التشغيل الذي طورته شركة Apple؟",
+                    options: ["Windows", "Linux", "macOS", "Android"],
+                    correctAnswer: 2
+                },
+                {
+                    id: 5,
+                    text: "ما هي لغة ترميز النصوص التشعبية؟",
+                    options: ["CSS", "HTML", "XML", "JSON"],
+                    correctAnswer: 1
+                }
+            ];
+            
+            AppData.questions = sampleQuestions;
+            saveQuestionsToStorage();
+        }
+
+        // تحميل الإعدادات
+        function loadSettings() {
+            document.getElementById('exam-duration').value = AppData.settings.duration;
+            document.getElementById('questions-count').value = AppData.settings.questionsCount;
+            document.getElementById('pass-grade').value = AppData.settings.passGrade;
+        }
+
+        // الانتقال بين الشاشات
+        function showScreen(screenId) {
+            document.querySelectorAll('.screen').forEach(screen => {
+                screen.classList.remove('active');
+            });
+            document.getElementById(screenId).classList.add('active');
+        }
+
+        // الانتقال بين التبويبات
+        function switchTab(tabId) {
+            document.querySelectorAll('.nav-tab').forEach(tab => {
+                tab.classList.remove('active');
+            });
+            document.querySelectorAll('.tab-content').forEach(content => {
+                content.classList.remove('active');
+            });
+            
+            event.target.classList.add('active');
+            document.getElementById(tabId).classList.add('active');
+        }
+
+        // اختيار خيار الاستيراد
+        function selectImportOption(mode) {
+            AppData.importMode = mode;
+            
+            // تحديث الواجهة
+            document.querySelectorAll('.import-option').forEach(option => {
+                option.classList.remove('selected');
+            });
+            event.target.classList.add('selected');
+        }
+
+        // عرض رسالة
+        function showMessage(elementId, message, type) {
+            const element = document.getElementById(elementId);
+            element.textContent = message;
+            element.className = `message ${type}`;
+        }
+
+        // بدء الامتحان
+        function startExam() {
+            const studentId = document.getElementById('student-id').value.trim();
+            const studentName = document.getElementById('student-name').value.trim();
+            
+            if (!studentId || !studentName) {
+                showMessage('login-message', 'الرجاء إدخال الرقم الأكاديمي والاسم الكامل', 'error');
+                return;
+            }
+            
+            // التحقق مما إذا كان الطالب قد أدى الامتحان مسبقًا
+            if (AppData.students.find(s => s.id === studentId)) {
+                showMessage('login-message', 'لقد أديت الامتحان مسبقًا بهذا الرقم الأكاديمي', 'error');
+                return;
+            }
+            
+            // تهيئة بيانات الامتحان الحالي
+            AppData.currentExam.studentId = studentId;
+            AppData.currentExam.studentName = studentName;
+            AppData.currentExam.questions = getRandomQuestions(AppData.questions, AppData.settings.questionsCount);
+            AppData.currentExam.answers = new Array(AppData.currentExam.questions.length).fill(null);
+            AppData.currentExam.currentQuestionIndex = 0;
+            AppData.currentExam.startTime = new Date();
+            
+            // بدء المؤقت
+            startTimer();
+            
+            // عرض أول سؤال
+            displayQuestion();
+            updateProgressBar();
+            
+            // الانتقال إلى شاشة الامتحان
+            showScreen('exam-screen');
+        }
+
+        // الحصول على أسئلة عشوائية
+        function getRandomQuestions(questions, count) {
+            if (questions.length <= count) return [...questions];
+            
+            const shuffled = [...questions].sort(() => 0.5 - Math.random());
+            return shuffled.slice(0, count);
+        }
+
+        // عرض السؤال الحالي
+        function displayQuestion() {
+            const question = AppData.currentExam.questions[AppData.currentExam.currentQuestionIndex];
+            const questionNumber = AppData.currentExam.currentQuestionIndex + 1;
+            const totalQuestions = AppData.currentExam.questions.length;
+            
+            let optionsHtml = '';
+            question.options.forEach((option, index) => {
+                const isSelected = AppData.currentExam.answers[AppData.currentExam.currentQuestionIndex] === index;
+                optionsHtml += `
+                    <div class="option ${isSelected ? 'selected' : ''}" onclick="selectOption(${index})">
+                        ${option}
+                    </div>
+                `;
+            });
+            
+            document.getElementById('question-container').innerHTML = `
+                <div class="question">
+                    <h3>السؤال ${questionNumber} من ${totalQuestions}</h3>
+                    <p>${question.text}</p>
+                    <div class="options">
+                        ${optionsHtml}
+                    </div>
+                </div>
+            `;
+            
+            // تحديث حالة الأزرار
+            updateNavigationButtons();
+        }
+
+        // اختيار خيار
+        function selectOption(optionIndex) {
+            // إزالة التحديد من جميع الخيارات
+            document.querySelectorAll('.option').forEach(option => {
+                option.classList.remove('selected');
+            });
+            
+            // تحديد الخيار المختار
+            event.target.classList.add('selected');
+            
+            // حفظ إجابة المستخدم
+            AppData.currentExam.answers[AppData.currentExam.currentQuestionIndex] = optionIndex;
+            
+            // تحديث حالة الأزرار
+            updateNavigationButtons();
+        }
+
+        // تحديث أزرار التنقل
+        function updateNavigationButtons() {
+            const hasAnswer = AppData.currentExam.answers[AppData.currentExam.currentQuestionIndex] !== null;
+            const isFirstQuestion = AppData.currentExam.currentQuestionIndex === 0;
+            const isLastQuestion = AppData.currentExam.currentQuestionIndex === AppData.currentExam.questions.length - 1;
+            
+            document.getElementById('prev-question').disabled = isFirstQuestion;
+            document.getElementById('next-question').textContent = isLastQuestion ? 'إنهاء الامتحان' : 'السؤال التالي';
+            document.getElementById('next-question').className = isLastQuestion ? 'btn btn-danger' : 'btn btn-success';
+        }
+
+        // السؤال التالي
+        document.getElementById('next-question').addEventListener('click', function() {
+            if (AppData.currentExam.currentQuestionIndex < AppData.currentExam.questions.length - 1) {
+                AppData.currentExam.currentQuestionIndex++;
+                displayQuestion();
+                updateProgressBar();
+            } else {
+                // انتهاء الامتحان
+                finishExam();
+            }
+        });
+
+        // السؤال السابق
+        document.getElementById('prev-question').addEventListener('click', function() {
+            if (AppData.currentExam.currentQuestionIndex > 0) {
+                AppData.currentExam.currentQuestionIndex--;
+                displayQuestion();
+                updateProgressBar();
+            }
+        });
+
+        // تحديث شريط التقدم
+        function updateProgressBar() {
+            const progress = ((AppData.currentExam.currentQuestionIndex + 1) / AppData.currentExam.questions.length) * 100;
+            document.getElementById('progress-bar').style.width = `${progress}%`;
+        }
+
+        // بدء المؤقت
+        function startTimer() {
+            let timeLeft = AppData.settings.duration * 60; // تحويل إلى ثواني
+            
+            AppData.currentExam.timer = setInterval(() => {
+                timeLeft--;
+                
+                const minutes = Math.floor(timeLeft / 60);
+                const seconds = timeLeft % 60;
+                
+                document.getElementById('timer').textContent = `الوقت المتبقي: ${minutes.toString().padStart(2, '0')}:${seconds.toString().padStart(2, '0')}`;
+                
+                if (timeLeft <= 0) {
+                    clearInterval(AppData.currentExam.timer);
+                    finishExam();
+                }
+            }, 1000);
+        }
+
+        // إنهاء الامتحان
+        function finishExam() {
+            clearInterval(AppData.currentExam.timer);
+            
+            // حساب النتيجة
+            let score = 0;
+            AppData.currentExam.questions.forEach((question, index) => {
+                if (AppData.currentExam.answers[index] === question.correctAnswer) {
+                    score += 2; // كل سؤال بدرجتين
+                }
+            });
+            
+            // حساب النسبة المئوية
+            const totalScore = AppData.currentExam.questions.length * 2;
+            const percentage = (score / totalScore) * 100;
+            
+            // تحديد التقدير
+            let grade = '';
+            if (percentage >= 90) {
+                grade = 'ممتاز';
+            } else if (percentage >= 80) {
+                grade = 'جيد جدًا';
+            } else if (percentage >= 70) {
+                grade = 'جيد';
+            } else if (percentage >= 60) {
+                grade = 'مقبول';
+            } else {
+                grade = 'راسب';
+            }
+            
+            // حفظ نتيجة الطالب
+            AppData.students.push({
+                id: AppData.currentExam.studentId,
+                name: AppData.currentExam.studentName,
+                score: score,
+                total: totalScore,
+                percentage: percentage,
+                grade: grade,
+                date: new Date().toLocaleString()
+            });
+            
+            saveResultsToStorage();
+            
+            // عرض النتيجة
+            showResult(score, totalScore, grade);
+        }
+
+        // عرض النتيجة
+        function showResult(score, totalScore, grade) {
+            document.getElementById('result-student-id').textContent = `الطالب: ${AppData.currentExam.studentName} (${AppData.currentExam.studentId})`;
+            document.getElementById('score').textContent = `${score} / ${totalScore}`;
+            document.getElementById('grade').textContent = `التقدير: ${grade}`;
+            
+            showScreen('result-screen');
+            updateResultsList();
+        }
+
+        // حفظ النتيجة كصورة
+        document.getElementById('save-result').addEventListener('click', function() {
+            html2canvas(document.getElementById('result-screen')).then(canvas => {
+                const link = document.createElement('a');
+                link.download = `نتيجة_${AppData.currentExam.studentId}.png`;
+                link.href = canvas.toDataURL();
+                link.click();
+            });
+        });
+
+        // إضافة سؤال جديد
+        function addQuestion() {
+            const text = document.getElementById('question-text').value.trim();
+            const option1 = document.getElementById('option1').value.trim();
+            const option2 = document.getElementById('option2').value.trim();
+            const option3 = document.getElementById('option3').value.trim();
+            const option4 = document.getElementById('option4').value.trim();
+            const correctAnswer = parseInt(document.getElementById('correct-answer').value);
+            
+            if (!text || !option1 || !option2 || !option3 || !option4) {
+                showMessage('question-message', 'الرجاء تعبئة جميع الحقول', 'error');
+                return;
+            }
+            
+            const newQuestion = {
+                id: AppData.questions.length > 0 ? Math.max(...AppData.questions.map(q => q.id)) + 1 : 1,
+                text: text,
+                options: [option1, option2, option3, option4],
+                correctAnswer: correctAnswer
+            };
+            
+            AppData.questions.push(newQuestion);
+            saveQuestionsToStorage();
+            updateQuestionsList();
+            
+            // مسح الحقول
+            document.getElementById('question-text').value = '';
+            document.getElementById('option1').value = '';
+            document.getElementById('option2').value = '';
+            document.getElementById('option3').value = '';
+            document.getElementById('option4').value = '';
+            
+            showMessage('question-message', 'تم إضافة السؤال بنجاح', 'success');
+        }
+
+        // تحديث قائمة الأسئلة
+        function updateQuestionsList() {
+            const questionsList = document.getElementById('questions-list');
+            questionsList.innerHTML = '';
+            
+            AppData.questions.forEach(question => {
+                const questionItem = document.createElement('div');
+                questionItem.className = 'question-item';
+                questionItem.innerHTML = `
+                    <div>
+                        <strong>${question.text}</strong>
+                        <div>الإجابة الصحيحة: ${question.options[question.correctAnswer]}</div>
+                    </div>
+                    <div class="actions">
+                        <button class="action-btn edit-btn" onclick="editQuestion(${question.id})"><i class="fas fa-edit"></i></button>
+                        <button class="action-btn delete-btn" onclick="deleteQuestion(${question.id})"><i class="fas fa-trash"></i></button>
+                    </div>
+                `;
+                questionsList.appendChild(questionItem);
+            });
+        }
+
+        // تحديث قائمة النتائج
+        function updateResultsList() {
+            const resultsList = document.getElementById('results-list');
+            resultsList.innerHTML = '';
+            
+            if (AppData.students.length === 0) {
+                resultsList.innerHTML = '<p class="message">لا توجد نتائج حتى الآن</p>';
+                return;
+            }
+            
+            AppData.students.forEach(student => {
+                const resultItem = document.createElement('div');
+                resultItem.className = 'question-item';
+                resultItem.innerHTML = `
+                    <div>
+                        <strong>${student.name} (${student.id})</strong>
+                        <div>النتيجة: ${student.score} / ${student.total} (${student.percentage.toFixed(2)}%) - ${student.grade}</div>
+                        <div>تاريخ الامتحان: ${student.date}</div>
+                    </div>
+                `;
+                resultsList.appendChild(resultItem);
+            });
+        }
+
+        // حذف سؤال
+        function deleteQuestion(questionId) {
+            if (confirm('هل أنت متأكد من حذف هذا السؤال؟')) {
+                AppData.questions = AppData.questions.filter(q => q.id !== questionId);
+                saveQuestionsToStorage();
+                updateQuestionsList();
+            }
+        }
+
+        // تحرير سؤال (وظيفة أساسية)
+        function editQuestion(questionId) {
+            // في تطبيق حقيقي، يمكن تنفيذ وظيفة التحرير بشكل كامل
+            alert('وظيفة التحرير قيد التطوير. يمكنك حذف السؤال وإضافة سؤال جديد بدلاً منه.');
+        }
+
+        // حفظ الإعدادات
+        function saveSettings() {
+            AppData.settings.duration = parseInt(document.getElementById('exam-duration').value);
+            AppData.settings.questionsCount = parseInt(document.getElementById('questions-count').value);
+            AppData.settings.passGrade = parseInt(document.getElementById('pass-grade').value);
+            
+            showMessage('settings-message', 'تم حفظ الإعدادات بنجاح', 'success');
+        }
+
+        // تصدير الأسئلة إلى JSON
+        function exportQuestionsToJSON() {
+            const data = {
+                questions: AppData.questions,
+                exportDate: new Date().toISOString(),
+                totalQuestions: AppData.questions.length,
+                settings: AppData.settings
+            };
+            
+            const dataStr = JSON.stringify(data, null, 2);
+            const dataBlob = new Blob([dataStr], { type: 'application/json' });
+            
+            const link = document.createElement('a');
+            link.download = 'اسئلة_الامتحان.json';
+            link.href = URL.createObjectURL(dataBlob);
+            link.click();
+            
+            URL.revokeObjectURL(link.href);
+            showMessage('question-message', 'تم تصدير الأسئلة إلى ملف JSON', 'success');
+        }
+
+        // استيراد الأسئلة من JSON
+        function importQuestionsFromJSON() {
+            const fileInput = document.getElementById('import-questions-file');
+            const file = fileInput.files[0];
+            
+            if (!file) {
+                showMessage('question-message', 'الرجاء اختيار ملف JSON', 'error');
+                return;
+            }
+            
+            const reader = new FileReader();
+            reader.onload = function(e) {
+                try {
+                    const data = JSON.parse(e.target.result);
+                    
+                    if (!data.questions || !Array.isArray(data.questions)) {
+                        throw new Error('الملف يجب أن يحتوي على مصفوفة أسئلة');
+                    }
+                    
+                    // مسح جميع الأسئلة الحالية
+                    AppData.questions = [];
+                    
+                    // إضافة الأسئلة الجديدة مع IDs جديدة
+                    data.questions.forEach((question, index) => {
+                        const newQuestion = {
+                            id: index + 1,
+                            text: question.text,
+                            options: question.options,
+                            correctAnswer: question.correctAnswer
+                        };
+                        AppData.questions.push(newQuestion);
+                    });
+                    
+                    // تحديث الإعدادات إذا كانت موجودة في الملف
+                    if (data.settings) {
+                        AppData.settings = data.settings;
+                        loadSettings();
+                    }
+                    
+                    saveQuestionsToStorage();
+                    updateQuestionsList();
+                    fileInput.value = '';
+                    
+                    showMessage('question-message', `تم استيراد ${data.questions.length} سؤال بنجاح ومسح جميع الأسئلة القديمة`, 'success');
+                    
+                } catch (error) {
+                    showMessage('question-message', `خطأ في استيراد الملف: ${error.message}`, 'error');
+                }
+            };
+            
+            reader.readAsText(file);
+        }
+
+        // تصدير النتائج إلى JSON
+        function exportResultsToJSON() {
+            const data = {
+                students: AppData.students,
+                exportDate: new Date().toISOString(),
+                totalStudents: AppData.students.length
+            };
+            
+            const dataStr = JSON.stringify(data, null, 2);
+            const dataBlob = new Blob([dataStr], { type: 'application/json' });
+            
+            const link = document.createElement('a');
+            link.download = 'نتائج_الطلاب.json';
+            link.href = URL.createObjectURL(dataBlob);
+            link.click();
+            
+            URL.revokeObjectURL(link.href);
+            showMessage('question-message', 'تم تصدير النتائج إلى ملف JSON', 'success');
+        }
+
+        // استيراد النتائج من JSON
+        function importResultsFromJSON() {
+            const fileInput = document.getElementById('import-results-file');
+            const file = fileInput.files[0];
+            
+            if (!file) {
+                showMessage('question-message', 'الرجاء اختيار ملف JSON', 'error');
+                return;
+            }
+            
+            const reader = new FileReader();
+            reader.onload = function(e) {
+                try {
+                    const data = JSON.parse(e.target.result);
+                    
+                    if (!data.students || !Array.isArray(data.students)) {
+                        throw new Error('الملف يجب أن يحتوي على مصفوفة طلاب');
+                    }
+                    
+                    // مسح جميع النتائج الحالية
+                    AppData.students = data.students;
+                    
+                    saveResultsToStorage();
+                    updateResultsList();
+                    fileInput.value = '';
+                    
+                    showMessage('question-message', `تم استيراد ${data.students.length} نتيجة بنجاح ومسح جميع النتائج القديمة`, 'success');
+                    
+                } catch (error) {
+                    showMessage('question-message', `خطأ في استيراد الملف: ${error.message}`, 'error');
+                }
+            };
+            
+            reader.readAsText(file);
+        }
+
+        // تهيئة التطبيق عند تحميل الصفحة
+        window.onload = initApp;
+    </script>
+</body>
+</html>
